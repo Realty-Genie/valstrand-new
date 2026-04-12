@@ -6,8 +6,13 @@ import { ArrowCircleRightIcon } from "@phosphor-icons/react/dist/ssr";
 export const Header = () => {
   return (
     <section className="relative min-h-[80vh] w-full overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-background to-background" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,_transparent_0%,_rgba(0,0,0,0.03)_100%)] pointer-events-none" />
+      <div 
+        className="absolute inset-0" 
+        style={{
+          background: "radial-gradient(ellipse 80% 50% at 50% 0%, oklch(0.6945 0.1724 132.67 / 0.2), transparent)"
+        }}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.03)_100%)] pointer-events-none" />
       
       <div className="relative mx-auto flex min-h-[80vh] max-w-7xl flex-col items-center justify-center px-4 py-24 sm:px-6 lg:px-8">
         <h1 className="max-w-4xl text-center text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">

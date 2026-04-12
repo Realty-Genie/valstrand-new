@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -18,6 +18,13 @@ const navlinks = [
 
 export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -47,6 +54,7 @@ export const Navbar = () => {
           ))}
         </div>
 
+
         <button
           className="lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -54,7 +62,6 @@ export const Navbar = () => {
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-
         <Button>Book now</Button>
       </div>
 
