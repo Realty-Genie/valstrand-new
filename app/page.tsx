@@ -1,11 +1,11 @@
 import { Header } from "@/components/header";
 import { ProofStrip } from "@/components/proof-strip";
-import { WhatWeDo } from "@/components/what-we-do";
+import { WhatWeAre } from @/components/what-we-arere";
 
 export default function Home() {
   return <>
     <Header />
     <ProofStrip />
-    <WhatWeDo/>
+    <WhatWeAre/>
   </>;
 }

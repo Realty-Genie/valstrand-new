@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export const WhatWeDo = () => {
+export const WhatWeAre = () => {
   return (
     <section className="w-full">
       <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2 lg:gap-16 lg:px-4 lg:py-24 sm:px-6">
