@@ -39,16 +39,16 @@ const tiles = [
 
 export const RespresentativeSystem = () => {
   return (
-    <section className="w-full">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2 lg:gap-16 lg:px-4 lg:py-24 sm:px-6">
-        <div className="order-2 flex flex-col justify-center lg:pr-8">
+    <section className="w-full px-4 py-16 sm:px-6 lg:py-24">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2 lg:gap-20">
+        <div className="order-1 flex flex-col justify-center lg:pr-12">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-center lg:text-left">
             Representative Platforms We Help Build
           </h1>
           <h2 className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg text-center lg:text-left">
             Our work spans platform categories where process, coordination, and data integrity matter.
           </h2>
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {tiles.map((tile, idx) => (
               <div
                 key={idx}
@@ -62,7 +62,7 @@ export const RespresentativeSystem = () => {
             ))}
           </div>
         </div>
-        <div className="relative order-2 aspect-square w-full">
+        <div className="relative order-2 aspect-square w-full mt-10 lg:mt-0">
           <Image src="/crm.svg" alt="CRM illustration" fill priority />
         </div>
       </div>

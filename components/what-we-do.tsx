@@ -26,7 +26,7 @@ const cards = [
 
 export const WhatWeDo = () => {
   return (
-    <section className="flex w-full mt-12 items-center justify-center">
+    <section className="flex w-full items-center justify-center">
       <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-1 lg:gap-16 lg:px-4 lg:py-24 sm:px-6">
         <div className="flex flex-col justify-center items-center lg:items-start order-1 lg:order-1 lg:pr-8">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-center leading-tight break-words">

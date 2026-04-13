@@ -1,0 +1,61 @@
+"use client";
+
+import { Rocket, Users, Cpu, Handshake } from "@phosphor-icons/react/dist/ssr";
+
+const steps = [
+  {
+    icon: Rocket,
+    title: "Rapid MVP Builds",
+    description: "Ship fast with focused prototypes that validate your core hypothesis before scaling.",
+  },
+  {
+    icon: Users,
+    title: "End-to-End Development",
+    description: "Full-cycle product development from concept to production deployment.",
+  },
+  {
+    icon: Cpu,
+    title: "AI Transformation",
+    description: "Integrate intelligent automation and LLM-powered workflows into existing systems.",
+  },
+  {
+    icon: Handshake,
+    title: "Long-Term Partnerships",
+    description: "Ongoing engineering support, iteration, and platform evolution over time.",
+  },
+];
+
+export const HowWeWork = () => {
+  return (
+    <section className="w-full">
+      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            From MVP to Long-Term Platform Evolution
+          </h1>
+          <h2 className="mt-6 max-w-2xl mx-auto text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
+            Valstrand supports clients across rapid MVP builds, end-to-end
+            development, dedicated teams, AI transformation initiatives,
+            and long-term engineering partnerships.
+          </h2>
+        </div>
+        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col items-center text-center rounded-none border p-8 transition-colors hover:bg-muted/50"
+            >
+              <step.icon className="size-10 text-primary" weight="duotone" />
+              <h3 className="mt-4 text-base font-semibold sm:text-lg">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};

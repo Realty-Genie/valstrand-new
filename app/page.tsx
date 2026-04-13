@@ -4,6 +4,7 @@ import { WhatWeAre } from "@/components/what-we-are";
 import { WhatWeDo } from "@/components/what-we-do";
 import { WhoWeServe } from "@/components/who-we-serve";
 import { RespresentativeSystem } from "@/components/representative-system";
+import { HowWeWork } from "@/components/how-we-work";
 export default function Home() {
   return (
     <>
@@ -11,7 +12,8 @@ export default function Home() {
       <ProofStrip />
       <WhatWeAre />
       <WhoWeServe />
-      <RespresentativeSystem/>
+      <RespresentativeSystem />
+      <HowWeWork/>
       <WhatWeDo />
     </>
   );

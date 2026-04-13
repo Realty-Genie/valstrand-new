@@ -3,7 +3,7 @@ import Image from "next/image";
 export const WhatWeAre = () => {
   return (
     <section className="w-full">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2 lg:gap-16 lg:px-4 lg:py-24 sm:px-6 mt-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2 lg:gap-16 lg:px-4 lg:py-24 sm:px-6 mt-16">
         <div className="flex flex-col justify-center order-2 lg:order-1 lg:pr-8">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-center lg:text-left">
             Built for Complex Systems, Not Lightweight Demos
@@ -16,7 +16,7 @@ export const WhatWeAre = () => {
             workflows, and scalable architecture rather than one-off prototypes.
           </h2>
         </div>
-        <div className="relative order-2 aspect-[3/3] w-full mb-12">
+        <div className="relative order-2 aspect-[3/3] w-full mb-12 mt-10">
           <Image src="/what-are-we.gif" alt="Background" fill priority />
         </div>
       </div>
