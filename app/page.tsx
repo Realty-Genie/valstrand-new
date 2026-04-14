@@ -6,7 +6,6 @@ import { WhoWeServe } from "@/components/landing/who-we-serve";
 import { RespresentativeSystem } from "@/components/landing/representative-system";
 import { HowWeWork } from "@/components/landing/how-we-work";
 import { BookACall } from "@/components/landing/book-a-call";
-import { Footer } from "@/components/landing/footer";
 export default function Home() {
   return (
     <>
@@ -15,10 +14,9 @@ export default function Home() {
       <WhatWeAre />
       <WhoWeServe />
       <RespresentativeSystem />
-      <HowWeWork/>
+      <HowWeWork />
       <WhatWeDo />
       <BookACall />
-      <Footer/>
     </>
   );
 }
