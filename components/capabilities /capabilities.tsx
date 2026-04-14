@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react"
 
+const toSlug = (text: string) => text.toLowerCase().replace(/\s+&?\s*/g, "-").replace(/-{2,}/g, "-");
+
 const capabilities = [
   {
     section: "Agentic AI & Automation",
@@ -108,6 +110,7 @@ export const Capability = () => {
         {capabilities.map((capability, idx) => (
           <article
             key={idx}
+            id={toSlug(capability.section)}
             ref={(el) => { sectionRefs.current[idx] = el; }}
             className="py-20 flex items-center relative"
           >
