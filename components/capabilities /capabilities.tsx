@@ -109,8 +109,11 @@ export const Capability = () => {
           <article
             key={idx}
             ref={(el) => { sectionRefs.current[idx] = el; }}
-            className="min-h-screen py-24 flex items-center"
+            className="py-20 flex items-center relative"
           >
+            {idx > 0 && (
+              <div className="absolute -top-10 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+            )}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 w-full">
               <div className="flex flex-col justify-center">
                 <div className="flex items-center gap-3 mb-4">
