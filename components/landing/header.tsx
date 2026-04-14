@@ -1,6 +1,6 @@
 'use client'
 
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { ArrowCircleRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 export const Header = () => {

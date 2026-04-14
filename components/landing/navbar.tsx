@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 
 const navlinks = [
   { name: "Home", link: "/" },
@@ -53,7 +53,6 @@ export const Navbar = () => {
             </Link>
           ))}
         </div>
-
 
         <button
           className="lg:hidden"
