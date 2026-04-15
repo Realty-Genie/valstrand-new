@@ -1,9 +1,12 @@
 'use client'
 
+import { useRouter } from "next/navigation";
 import { Button } from "../ui/button";
 import { ArrowCircleRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 export const Hero = () => {
+  const router = useRouter();
+
   return (
     <section className="relative min-h-[60vh] w-full overflow-hidden">
       <div 
@@ -24,10 +27,10 @@ export const Hero = () => {
         </h2>
       
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Button size="lg" variant="outline" className="h-12 px-8">
+          <Button size="lg" variant="outline" className="h-12 px-8" onClick={() => router.push("/contact")}>
             Discuss Your Project
           </Button>
-          <Button size="lg" className="h-12 gap-2 px-8">
+          <Button size="lg" className="h-12 gap-2 px-8" onClick={() => router.push("/solutions")}>
             Explore Solutions
             <ArrowCircleRightIcon className="size-5" weight="bold" />
           </Button>

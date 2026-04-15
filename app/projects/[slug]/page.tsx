@@ -1,4 +1,7 @@
+"use client"
+
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ArrowCircleRightIcon, CheckIcon, ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr"
 
@@ -139,12 +142,13 @@ const fromSlug = (slug: string) => {
   return caseStudies.find((s) => toSlug(s.title) === slug);
 };
 
-export default async function PerProjectPage({
+export default function PerProjectPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
+  const router = useRouter();
+  const { slug } = params;
   const study = fromSlug(slug);
 
   if (!study) {
@@ -251,7 +255,7 @@ export default async function PerProjectPage({
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
             Let&apos;s discuss how Valstrand can build a system tailored to your specific workflow and operational requirements.
           </p>
-          <Button size="lg" className="h-12 px-8 gap-2">
+          <Button size="lg" className="h-12 px-8 gap-2" onClick={() => router.push("/contact")}>
             Start a Conversation
             <ArrowCircleRightIcon className="size-5" weight="bold" />
           </Button>

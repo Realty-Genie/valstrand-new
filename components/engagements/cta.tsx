@@ -1,9 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Button } from "../ui/button";
 import { ArrowCircleRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 export const CTA = () => {
+  const router = useRouter();
+
   return (
     <section className="relative py-32 overflow-hidden">
       <div
@@ -23,7 +26,7 @@ export const CTA = () => {
           Get a Tailored Engagement Recommendation
         </p>
 
-        <Button size="lg" className="h-12 px-8 gap-2">
+        <Button size="lg" className="h-12 px-8 gap-2" onClick={() => router.push("/contact")}>
           Talk to Valstrand
           <ArrowCircleRightIcon className="size-5" weight="bold" />
         </Button>
