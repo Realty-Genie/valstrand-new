@@ -1,5 +1,6 @@
 "use client"
 
+import React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -148,7 +149,7 @@ export default function PerProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const router = useRouter();
-  const { slug } = params;
+  const { slug } = React.use(params);
   const study = fromSlug(slug);
 
   if (!study) {
