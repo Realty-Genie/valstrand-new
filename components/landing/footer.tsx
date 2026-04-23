@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LinkedinLogo, TwitterLogo, GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
 
 const footerLinks = [
   { name: "Capabilities", link: "/capabilities" },
@@ -14,9 +14,7 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  { icon: LinkedinLogo, href: "#" },
-  { icon: TwitterLogo, href: "#" },
-  { icon: GithubLogo, href: "#" },
+  { icon: LinkedinLogo, href: "https://www.linkedin.com/company/valstrand-solutions/" },
 ];
 
 export const Footer = () => {
@@ -56,8 +54,8 @@ export const Footer = () => {
           <div>
             <h3 className="text-sm font-semibold">Contact</h3>
             <div className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">
-              <span>contact@valstrand.com</span>
-              <span>+1 (555) 123-4567</span>
+              <span>valstrandsolutions@gmail.com</span>
+              <span>+1 (778) 792-2220</span>
             </div>
           </div>
           <div>
@@ -76,7 +74,7 @@ export const Footer = () => {
           </div>
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 text-center text-sm text-muted-foreground sm:flex-row">
-          <span>2024 Valstrand Solutions. All rights reserved.</span>
+          <span>2018 Valstrand Solutions. All rights reserved.</span>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-foreground">
               Privacy Policy

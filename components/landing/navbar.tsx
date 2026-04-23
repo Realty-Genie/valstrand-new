@@ -63,12 +63,11 @@ export const Navbar = () => {
         >
           <Image
             src="/logo.jpg"
-            height={28}
-            width={28}
+            height={38}
+            width={38}
             alt="logo"
             className="rounded-sm"
           />
-          <span>Valstrand</span>
         </Link>
         
         <div ref={dropdownRef} className="hidden lg:flex lg:items-center lg:gap-8">

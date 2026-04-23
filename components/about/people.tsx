@@ -5,16 +5,16 @@ const people = [
   {
     name: "Vipin Garg",
     role: "Financial Assets SME · Chartered Financial Analyst · Project Management Professional",
-    body: "Vipin brings deep experience across regulated fintech products, real estate and financial assets, and cross-functional technology execution. He is best positioned on the site as the bridge between business complexity, platform requirements, and delivery structure. This is grounded in the team section of the deck and the LinkedIn company footprint showing Vipin associated with product, project, AI/ML, and financial planning/analysis work.",
+    body: "Vipin brings deep experience across regulated fintech products, real estate and financial assets, and cross-functional technology execution. He is best positioned on the site as the bridge between business complexity, platform requirements, and delivery structure.",
     linkedin: "https://ca.linkedin.com/in/gargvipin1810",
     profile: "/vipin.png",
   },
   {
     name: "Ashwani Jain",
     role: "AI, Automation and Growth SME",
-    body: "Ashwani brings product scale, automation thinking, marketplace orientation, and AI-led execution experience. He should be positioned as the product-and-scale leader across AI systems, operational platforms, and growth-sensitive product environments. This is grounded in the team section of the deck.",
+    body: "Ashwani brings product scale, automation thinking, marketplace orientation, and AI-led execution experience. He should be positioned as the product-and-scale leader across AI systems, operational platforms, and growth-sensitive product environments.",
     linkedin: "https://ca.linkedin.com/in/ashwani-jain",
-    profile: "/ashwini.png"
+    profile: "/ashwini.png",
   },
 ];
 
