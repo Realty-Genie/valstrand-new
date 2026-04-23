@@ -125,7 +125,9 @@ export const Navbar = () => {
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-        <Button>Book now</Button>
+        <Link href="/contact">
+          <Button>Book now</Button>
+        </Link>
       </div>
 
       {mobileOpen && (
