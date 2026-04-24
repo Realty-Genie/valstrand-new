@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/landing/navbar";
@@ -76,11 +77,12 @@ export default function RootLayout({
             }),
           }}
         />
-        <script
-          async
+        {/*<Script
           src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"
+          strategy="lazyOnload"
         />
-        <script
+        <Script
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -89,7 +91,7 @@ export default function RootLayout({
               gtag('config', 'GA_MEASUREMENT_ID');
             `,
           }}
-        />
+        />*/}
       </head>
       <body className="min-h-full flex flex-col">
         <Navbar />
