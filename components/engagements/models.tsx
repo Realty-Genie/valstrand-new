@@ -1,6 +1,4 @@
-'use client';
-
-import { useState, useEffect, useRef } from "react";
+import { ScrollProgress } from "../ui/scroll-progress";
 
 const toSlug = (text: string) =>
   text.toLowerCase().replace(/\s+&?\s*/g, "-").replace(/-{2,}/g, "-");
@@ -33,64 +31,17 @@ const models = [
 ];
 
 export const Models = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = sectionRefs.current.findIndex(
-              (ref) => ref === entry.target,
-            );
-            if (index !== -1) setActiveIndex(index);
-          }
-        });
-      },
-      { threshold: 0.5 },
-    );
-
-    sectionRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const ids = models.map((m) => toSlug(m.section));
 
   return (
     <section className="relative">
-      <div className="fixed left-8 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-2">
-        <div className="h-[25vh] w-1 bg-muted rounded-full overflow-hidden">
-          <div
-            className="w-full bg-primary transition-all duration-300"
-            style={{
-              height: `${((activeIndex + 1) / models.length) * 100}%`,
-            }}
-          />
-        </div>
-        <div className="flex flex-col gap-3 mt-4">
-          {models.map((_, idx) => (
-            <div
-              key={idx}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                idx === activeIndex
-                  ? "bg-primary scale-125 shadow-[0_0_12px_oklch(0.6945_0.1724_132.67/0.5)]"
-                  : "bg-muted-foreground/30"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
+      <ScrollProgress ids={ids} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {models.map((model, idx) => (
           <article
             key={idx}
             id={toSlug(model.section)}
-            ref={(el) => {
-              sectionRefs.current[idx] = el;
-            }}
             className="py-20 flex items-center relative"
           >
             {idx > 0 && (

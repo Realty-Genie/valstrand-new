@@ -1,8 +1,3 @@
-"use client";
-
-import { Button } from "../ui/button";
-import { ArrowCircleRightIcon } from "@phosphor-icons/react/dist/ssr";
-
 export const Hero = () => {
   return (
     <section className="relative min-h-[80vh] w-full overflow-hidden">

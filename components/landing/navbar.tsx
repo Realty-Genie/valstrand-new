@@ -3,8 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
-import { Menu, X  } from "lucide-react";
+import { CaretDownIcon, ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "../ui/button";
 
 const navlinks = [
@@ -34,13 +33,8 @@ const solutionItems = [
 
 export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -51,8 +45,6 @@ export const Navbar = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  if (!mounted) return null;
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -65,11 +57,12 @@ export const Navbar = () => {
             src="/logo.jpg"
             height={38}
             width={38}
-            alt="logo"
+            alt="Valstrand logo"
             className="rounded-sm"
+            priority
           />
         </Link>
-        
+
         <div ref={dropdownRef} className="hidden lg:flex lg:items-center lg:gap-8">
           {navlinks.map((nav, index) => (
             <div key={index} className="relative">
@@ -89,7 +82,7 @@ export const Navbar = () => {
                   {nav.name}
                 </Link>
               )}
-              
+
               {openDropdown === nav.name && (
                 <div className="absolute top-full left-0 mt-2 w-64 rounded-lg border bg-background shadow-lg py-2 animate-in fade-in-0 zoom-in-95">
                   {nav.name === "Capabilities" && capabilityItems.map((item, idx) => (
@@ -122,12 +115,11 @@ export const Navbar = () => {
           className="lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <XIcon size={24} /> : <ListIcon size={24} />}
         </button>
-        <Link href="/contact">
-          <Button>Book now</Button>
-        </Link>
+        <Button render={<Link href="/contact" />} nativeButton={false}>Book now</Button>
       </div>
 
       {mobileOpen && (

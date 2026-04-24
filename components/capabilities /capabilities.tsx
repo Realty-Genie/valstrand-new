@@ -1,8 +1,7 @@
-'use client'
+import { ScrollProgress } from "../ui/scroll-progress";
 
-import { useState, useEffect, useRef } from "react"
-
-const toSlug = (text: string) => text.toLowerCase().replace(/\s+&?\s*/g, "-").replace(/-{2,}/g, "-");
+const toSlug = (text: string) =>
+  text.toLowerCase().replace(/\s+&?\s*/g, "-").replace(/-{2,}/g, "-");
 
 const capabilities = [
   {
@@ -13,8 +12,8 @@ const capabilities = [
       "Lead qualification and routing",
       "Document summarization and extraction",
       "Operational workflow automation",
-      "AI-enhanced CRM and case management"
-    ]
+      "AI-enhanced CRM and case management",
+    ],
   },
   {
     section: "AI & Data",
@@ -24,8 +23,8 @@ const capabilities = [
       "Predictive intelligence",
       "Computer vision and NLP",
       "Analytics platforms",
-      "Reporting and dashboard systems"
-    ]
+      "Reporting and dashboard systems",
+    ],
   },
   {
     section: "Product Engineering",
@@ -35,8 +34,8 @@ const capabilities = [
       "Portals for investors, operators, or partners",
       "Workflow and approvals systems",
       "Industry-specific SaaS products",
-      "Search and analytics interfaces"
-    ]
+      "Search and analytics interfaces",
+    ],
   },
   {
     section: "Cloud Infrastructure",
@@ -45,8 +44,8 @@ const capabilities = [
       "Multi-cloud architecture",
       "CI/CD pipeline design",
       "System performance optimization",
-      "Service interoperability"
-    ]
+      "Service interoperability",
+    ],
   },
   {
     section: "Blockchain & Digital Assets",
@@ -54,64 +53,23 @@ const capabilities = [
     useCases: [
       "Tokenized asset flows",
       "Smart contract development",
-      "Enterprise blockchain architecture"
-    ]
-  }
+      "Enterprise blockchain architecture",
+    ],
+  },
 ];
 
 export const Capability = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = sectionRefs.current.findIndex((ref) => ref === entry.target);
-            if (index !== -1) setActiveIndex(index);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    sectionRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const ids = capabilities.map((c) => toSlug(c.section));
 
   return (
     <section className="relative">
-      <div className="fixed left-8 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-2">
-        <div className="h-[25vh] w-1 bg-muted rounded-full overflow-hidden">
-          <div 
-            className="w-full bg-primary transition-all duration-300"
-            style={{ height: `${((activeIndex + 1) / capabilities.length) * 100}%` }}
-          />
-        </div>
-        <div className="flex flex-col gap-3 mt-4">
-          {capabilities.map((_, idx) => (
-            <div
-              key={idx}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                idx === activeIndex 
-                  ? "bg-primary scale-125 shadow-[0_0_12px_oklch(0.6945_0.1724_132.67/0.5)]" 
-                  : "bg-muted-foreground/30"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
+      <ScrollProgress ids={ids} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {capabilities.map((capability, idx) => (
           <article
             key={idx}
             id={toSlug(capability.section)}
-            ref={(el) => { sectionRefs.current[idx] = el; }}
             className="py-20 flex items-center relative"
           >
             {idx > 0 && (
@@ -122,12 +80,12 @@ export const Capability = () => {
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-8 h-[2px] bg-primary" />
                   <span className="text-primary text-sm font-medium tracking-wider uppercase">
-                    {String(idx + 1).padStart(2, '0')}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
                   {capability.section}
-                </h1>
+                </h2>
                 <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
                   {capability.body}
                 </p>
@@ -145,9 +103,7 @@ export const Capability = () => {
                         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mb-3">
                           <div className="w-2 h-2 rounded-full bg-primary" />
                         </div>
-                        <p className="text-sm font-medium leading-snug">
-                          {useCase}
-                        </p>
+                        <p className="text-sm font-medium leading-snug">{useCase}</p>
                       </div>
                     </div>
                   ))}

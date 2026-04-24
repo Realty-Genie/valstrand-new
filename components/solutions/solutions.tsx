@@ -1,8 +1,7 @@
-'use client'
+import { ScrollProgress } from "../ui/scroll-progress";
 
-import { useState, useEffect, useRef } from "react"
-
-const toSlug = (text: string) => text.toLowerCase().replace(/\s+&?\s*/g, "-").replace(/-{2,}/g, "-");
+const toSlug = (text: string) =>
+  text.toLowerCase().replace(/\s+&?\s*/g, "-").replace(/-{2,}/g, "-");
 
 const solutions = [
   {
@@ -13,8 +12,8 @@ const solutions = [
       "Trade processing",
       "Settlement systems",
       "AI/ML-driven KYC",
-      "Regulated-domain architectures"
-    ]
+      "Regulated-domain architectures",
+    ],
   },
   {
     title: "Real Estate & Proptech",
@@ -24,8 +23,8 @@ const solutions = [
       "AI-driven CRM",
       "Lead automation",
       "Marketplaces",
-      "Analytics dashboards"
-    ]
+      "Analytics dashboards",
+    ],
   },
   {
     title: "Government & Public Sector",
@@ -35,8 +34,8 @@ const solutions = [
       "Case management systems",
       "Document handling",
       "Citizen-facing portals",
-      "Admin workflows"
-    ]
+      "Admin workflows",
+    ],
   },
   {
     title: "Investment & Capital Workflow Platforms",
@@ -46,64 +45,23 @@ const solutions = [
       "Pipeline visibility",
       "Investor onboarding",
       "Subscriptions & KYC/AML",
-      "Capital workflow management"
-    ]
-  }
+      "Capital workflow management",
+    ],
+  },
 ];
 
 export const Solutions = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = sectionRefs.current.findIndex((ref) => ref === entry.target);
-            if (index !== -1) setActiveIndex(index);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    sectionRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const ids = solutions.map((s) => toSlug(s.title));
 
   return (
     <section className="relative">
-      <div className="fixed left-8 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-2">
-        <div className="h-[25vh] w-1 bg-muted rounded-full overflow-hidden">
-          <div 
-            className="w-full bg-primary transition-all duration-300"
-            style={{ height: `${((activeIndex + 1) / solutions.length) * 100}%` }}
-          />
-        </div>
-        <div className="flex flex-col gap-3 mt-4">
-          {solutions.map((_, idx) => (
-            <div
-              key={idx}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                idx === activeIndex 
-                  ? "bg-primary scale-125 shadow-[0_0_12px_oklch(0.6945_0.1724_132.67/0.5)]" 
-                  : "bg-muted-foreground/30"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
+      <ScrollProgress ids={ids} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {solutions.map((solution, idx) => (
           <article
             key={idx}
             id={toSlug(solution.title)}
-            ref={(el) => { sectionRefs.current[idx] = el; }}
             className="py-20 flex items-center relative"
           >
             {idx > 0 && (
@@ -114,12 +72,12 @@ export const Solutions = () => {
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-8 h-[2px] bg-primary" />
                   <span className="text-primary text-sm font-medium tracking-wider uppercase">
-                    {String(idx + 1).padStart(2, '0')}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
                   {solution.title}
-                </h1>
+                </h2>
                 <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
                   {solution.description}
                 </p>
@@ -137,9 +95,7 @@ export const Solutions = () => {
                         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mb-3">
                           <div className="w-2 h-2 rounded-full bg-primary" />
                         </div>
-                        <p className="text-sm font-medium leading-snug">
-                          {useCase}
-                        </p>
+                        <p className="text-sm font-medium leading-snug">{useCase}</p>
                       </div>
                     </div>
                   ))}

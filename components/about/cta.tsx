@@ -1,29 +1,14 @@
-'use client';
-
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button } from "../ui/button";
 import { ArrowCircleRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 const proofs = [
-  {
-    number: "30",
-    suffix: "+",
-    text: "years combined experience",
-  },
-  {
-    number: "100",
-    suffix: "+",
-    text: "projects delivered",
-  },
-  {
-    number: "$50",
-    suffix: "M+",
-    text: "tech initiatives led",
-  },
+  { number: "30", suffix: "+", text: "years combined experience" },
+  { number: "100", suffix: "+", text: "projects delivered" },
+  { number: "$50", suffix: "M+", text: "tech initiatives led" },
 ];
 
 export const CTA = () => {
-  const router = useRouter();
   return (
     <section className="relative">
       <div className="border-y bg-muted/30">
@@ -41,10 +26,7 @@ export const CTA = () => {
           </div>
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row lg:gap-4">
             {proofs.map((proof, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center text-center"
-              >
+              <div key={idx} className="flex flex-col items-center text-center">
                 <div className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
                   <span className="text-muted-foreground">{proof.number}</span>
                   <span className="text-primary">{proof.suffix}</span>
@@ -70,7 +52,7 @@ export const CTA = () => {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
             Talk to the Team Behind the Build
           </h2>
-          <Button size="lg" className="h-12 px-8 gap-2" onClick={() => router.push("/contact")}>
+          <Button size="lg" className="h-12 px-8 gap-2" render={<Link href="/contact" />}>
             Start a Conversation
             <ArrowCircleRightIcon className="size-5" weight="bold" />
           </Button>

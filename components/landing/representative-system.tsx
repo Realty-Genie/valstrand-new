@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -11,43 +8,18 @@ import {
   FolderOpen,
   ChartLine,
 } from "@phosphor-icons/react/dist/ssr";
+import { ExpandableText } from "../ui/expandable-text";
 
 const tiles = [
-  {
-    title: "AI CRM and lead management platforms for real estate",
-    icon: Brain,
-    link: "/projects#crm",
-  },
-  {
-    title: "Deal and investment management platforms",
-    icon: Handshake,
-    link: "/projects#deals",
-  },
-  {
-    title: "Investor onboarding and capital workflow platforms",
-    icon: UserCircle,
-    link: "/projects#investor-onboarding",
-  },
-  {
-    title: "Lending, KYC, and decision automation systems",
-    icon: Scales,
-    link: "/projects#lending",
-  },
-  {
-    title: "Case management and document-heavy workflow systems",
-    icon: FolderOpen,
-    link: "/projects#case-management",
-  },
-  {
-    title: "Real estate marketplaces and analytics platforms",
-    icon: ChartLine,
-    link: "/projects#marketplaces",
-  },
+  { title: "AI CRM and lead management platforms for real estate", icon: Brain, link: "/projects#crm" },
+  { title: "Deal and investment management platforms", icon: Handshake, link: "/projects#deals" },
+  { title: "Investor onboarding and capital workflow platforms", icon: UserCircle, link: "/projects#investor-onboarding" },
+  { title: "Lending, KYC, and decision automation systems", icon: Scales, link: "/projects#lending" },
+  { title: "Case management and document-heavy workflow systems", icon: FolderOpen, link: "/projects#case-management" },
+  { title: "Real estate marketplaces and analytics platforms", icon: ChartLine, link: "/projects#marketplaces" },
 ];
 
 export const RespresentativeSystem = () => {
-  const [expanded, setExpanded] = useState(false);
-
   return (
     <section className="w-full px-4 py-16 sm:px-6 lg:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2 lg:gap-20">
@@ -55,33 +27,13 @@ export const RespresentativeSystem = () => {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-center lg:text-left">
             Representative Platforms We Help Build
           </h2>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg text-center lg:text-left">
-            Our work spans platform categories where process, coordination, and data integrity matter.
-            {!expanded && (
-              <>
-                {" "}
-                <button
-                  onClick={() => setExpanded(true)}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground"
-                >
-                  Read more...
-                </button>
-              </>
-            )}
-          </p>
-
-          {expanded && (
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg text-center lg:text-left">
-              The platforms we build combine intuitive user interfaces with robust backend systems. We focus on creating workflows that reduce manual effort while maintaining necessary oversight. From AI-powered customer relationship management to automated lending decisions, our systems help organizations operate more efficiently while meeting their compliance requirements.
-              {" "}
-              <button
-                onClick={() => setExpanded(false)}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground"
-              >
-                Show less
-              </button>
-            </p>
-          )}
+          <div className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg text-center lg:text-left">
+            <ExpandableText
+              summary="Our work spans platform categories where process, coordination, and data integrity matter."
+              more="The platforms we build combine intuitive user interfaces with robust backend systems. We focus on creating workflows that reduce manual effort while maintaining necessary oversight. From AI-powered customer relationship management to automated lending decisions, our systems help organizations operate more efficiently while meeting their compliance requirements."
+              moreClassName="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg text-center lg:text-left"
+            />
+          </div>
 
           <Link href="/projects" className="mt-6 text-sm font-medium hover:underline">
             View our project experience &rarr;
@@ -102,7 +54,12 @@ export const RespresentativeSystem = () => {
           </div>
         </div>
         <div className="relative order-2 aspect-square w-full mt-10 lg:mt-0">
-          <Image src="/crm.svg" alt="CRM illustration showing platform capabilities" fill priority />
+          <Image
+            src="/crm.svg"
+            alt="CRM illustration showing platform capabilities"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
         </div>
       </div>
     </section>
