@@ -14,8 +14,8 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.valstrand.com"),
   title: {
-    template: "%s | Valstrand - Solutions, Platforms & Systems",
-    default: "Valstrand - Solutions, Platforms & Systems",
+    template: "%s | Valstrand - Custom Software Solutions, Development Platforms & Systems",
+    default: "Valstrand - Custom Software Solutions, Development Platforms & Systems",
   },
   description: "Valstrand offers custom software solutions, development platforms, and workflow systems. Build, deploy, and scale your applications with expert support.",
   keywords: ["development", "platform", "tools", "deployment", "scaling", "developer tools", "solutions", "platforms", "systems", "workflows"],
