@@ -63,14 +63,14 @@ export const BookACall = () => {
     <section className="w-full px-4 py-16 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-xl">
         <div className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Start the Right Technology Conversation
-          </h1>
-          <h2 className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
+          </h2>
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
             Whether you are validating an MVP, modernizing an internal
             platform, or designing a new AI-enabled workflow system, we
             can help define the right architecture, scope, and delivery path.
-          </h2>
+          </p>
         </div>
 
         {status === "success" ? (

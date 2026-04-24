@@ -22,9 +22,9 @@ export const Header = () => {
           Production-Grade AI, Platform, and Cloud Systems for Real-World Operations
         </h1>
         
-        <h2 className="mt-6 max-w-2xl text-center text-xs text-muted-foreground sm:text-sm">
+        <p className="mt-6 max-w-2xl text-center text-xs text-muted-foreground sm:text-sm">
           Valstrand Solutions helps startups, enterprises, and government organizations design and build production-grade systems across AI, enterprise platforms, cloud infrastructure, and digital operations. We focus on systems that must scale, integrate, and perform in real workflows.
-        </h2>
+        </p>
       
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
           <Button size="lg" variant="outline" className="h-12 px-8" onClick={() => router.push("/contact")}>
