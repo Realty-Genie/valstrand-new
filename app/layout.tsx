@@ -13,11 +13,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.valstrand.com"),
   title: {
-    template: "%s | Valstrand",
-    default: "Valstrand - Modern Development Platform",
+    template: "%s | Valstrand - Solutions, Platforms & Systems",
+    default: "Valstrand - Solutions, Platforms & Systems",
   },
-  description: "Valstrand provides powerful development tools and services to build, deploy, and scale your applications with ease.",
-  keywords: ["development", "platform", "tools", "deployment", "scaling", "developer tools"],
+  description: "Valstrand offers custom software solutions, development platforms, and workflow systems. Build, deploy, and scale your applications with expert support.",
+  keywords: ["development", "platform", "tools", "deployment", "scaling", "developer tools", "solutions", "platforms", "systems", "workflows"],
   authors: [{ name: "Valstrand" }],
   alternates: {
     canonical: "https://www.valstrand.com",
@@ -74,6 +74,20 @@ export default function RootLayout({
                 "https://www.linkedin.com/company/valstrand-solutions/",
               ],
             }),
+          }}
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'GA_MEASUREMENT_ID');
+            `,
           }}
         />
       </head>
