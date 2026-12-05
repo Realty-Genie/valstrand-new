@@ -9,13 +9,6 @@ const people = [
     linkedin: "https://ca.linkedin.com/in/gargvipin1810",
     profile: "/vipin.png",
   },
-  {
-    name: "Ashwani Jain",
-    role: "AI, Automation and Growth SME",
-    body: "Ashwani brings product scale, automation thinking, marketplace orientation, and AI-led execution experience. He should be positioned as the product-and-scale leader across AI systems, operational platforms, and growth-sensitive product environments.",
-    linkedin: "https://ca.linkedin.com/in/ashwani-jain",
-    profile: "/ashwini.png",
-  },
 ];
 
 export const People = () => {
